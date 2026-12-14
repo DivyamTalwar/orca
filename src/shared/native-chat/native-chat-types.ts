@@ -107,6 +107,7 @@ export type NativeChatToolCallBlock = NativeChatToolCallBlockMetadata & {
   input: unknown
   /** Provider-supplied identity within this item stream; absent on legacy transcripts and peers. */
   callId?: string
+  sourceCallId?: string
   /** Provider lifecycle when the structured app-server path can supply it. */
   state?: AgentJournalToolCallState
   /** See the journal tool-call item: read with `state` through `agentJournalToolCallLifecycle`. */

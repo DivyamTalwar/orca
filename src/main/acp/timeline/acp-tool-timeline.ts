@@ -274,6 +274,7 @@ export class AcpToolTimeline {
           item: `diff:${JSON.stringify([update.toolCallId, content.path])}`,
           body: {
             kind: 'diff',
+            sourceCallId: update.toolCallId,
             path: content.path,
             patch: journalPayload(boundedPatch(content.path, oldText, content.newText))
           },

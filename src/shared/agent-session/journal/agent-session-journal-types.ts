@@ -123,6 +123,8 @@ export type AgentJournalToolCallItem = NativeChatToolMetadata & {
 
 export type AgentJournalDiffItem = {
   kind: 'diff'
+  /** The tool that produced this diff, separate from the diff row's own identity. */
+  sourceCallId?: string
   path: string
   /** Every changed file when `path` is a count ("2 files"); absent from older hosts. */
   paths?: string[]

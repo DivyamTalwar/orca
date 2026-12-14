@@ -104,6 +104,8 @@ const MCP_TOOL_PREFIX = 'mcp__'
 
 export type NativeChatToolCategoryCall = {
   name: string
+  callId?: string
+  sourceCallId?: string
   mcpIdentity?: NativeChatMcpIdentity
   input?: unknown
 }

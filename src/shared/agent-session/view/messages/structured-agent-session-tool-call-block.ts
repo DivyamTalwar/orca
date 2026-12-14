@@ -37,7 +37,8 @@ export function structuredAgentSessionToolCallBlock(
       type: 'tool-call',
       name: 'Diff',
       input: { path: action.path, ...(action.paths ? { paths: action.paths } : {}) },
-      callId: itemId
+      callId: itemId,
+      ...(action.sourceCallId !== undefined ? { sourceCallId: action.sourceCallId } : {})
     }
   }
   return {

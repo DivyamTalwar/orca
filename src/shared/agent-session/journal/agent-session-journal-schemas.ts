@@ -51,6 +51,7 @@ const Block = openDiscriminatedUnion(
       name: z.string(),
       input: z.unknown().optional(),
       callId: ProviderCallId.optional(),
+      sourceCallId: ProviderCallId.optional(),
       ...toolMetadataFields(),
       mcpApp: BlockMcpApp.optional()
     }),
@@ -198,6 +199,7 @@ const KnownItemBody = z.discriminatedUnion('kind', [
   }),
   z.object({
     kind: z.literal('diff'),
+    sourceCallId: ProviderCallId.optional(),
     path: z.string(),
     paths: z.array(z.string()).optional(),
     patch: BoundedPayload

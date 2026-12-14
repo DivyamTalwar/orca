@@ -62,9 +62,22 @@ export function nativeChatToolRunClauses(
   calls: readonly NativeChatToolCategoryCall[]
 ): NativeChatToolRunClause[] {
   const counts = new Map<NativeChatToolCategory, number>()
+  // Count the diffs in place of their edit call, even when replay delivers them out of order.
+  let diffSources: Set<string> | undefined
+  for (const call of calls) {
+    if (call.name === 'Diff' && call.sourceCallId) {
+      diffSources ??= new Set()
+      diffSources.add(call.sourceCallId)
+    }
+  }
   for (const call of calls) {
     const category = nativeChatToolCategory(call.name, call.mcpIdentity, call.input) ?? 'other'
-    counts.set(category, (counts.get(category) ?? 0) + 1)
+    const paired =
+      category === 'fileChange' &&
+      call.name !== 'Diff' &&
+      call.callId &&
+      diffSources?.delete(call.callId)
+    counts.set(category, (counts.get(category) ?? 0) + (paired ? 0 : 1))
   }
   return [...counts].map(([category, count]) => ({ category, count }))
 }
